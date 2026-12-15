@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9",
-      "source": {
-        "revision": "11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
-        "path": "README.md",
-        "sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4",
-        "authors": [
-          "Yanet Alvarez",
-          "Marcelo Losada",
-          "Mariela Portesi",
-          "Gustavo M Bosyk"
-        ],
-        "locator": "Journal and PDF page 4, Section 3.1, the question immediately before Lemma 1. Lemma 1 gives the negative answer in every dimension at least two.",
-        "prior_credit": "The four authors ask and answer the question in the same journal version. Lemma 1 combines properties C1 and M1. The first forces a maximally coherent pure state and the second forces the maximally mixed state. Trureturing later proves a product bound that also excludes simultaneous attainment."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist an integer $d\\ge 2$ and a quantum state $\\rho$ on a complex Hilbert space of dimension $d$ for which the coherence vector and the spectrum both equal the bottom element of the majorization lattice?\n$$\n\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).\n$$",
@@ -38,7 +23,46 @@
           "title": "相干向量和谱能否同时达到优序格底元",
           "value": "形式化这一问题明确了有限维量子态的相干向量和谱为何不能同时取得各自的优序格底元。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "d = 2 已排除共同底元。若允许 d = 1，则唯一状态 [1] 的两个向量皆为 (1)，所以维数条件决定命题真假。空系综无法满足权重和为一，零权重的归一化向量可以加入系综而不改变平均。",
+        "correspondence": {
+          "conclusion": "冻结命题询问是否存在一对 (d, ρ)，使 ν(ρ) 和 λ(ρ) 对同一个 ρ 逐项等于 1/d。Lemma 1 对每个 d ≥ 2 排除这样的 ρ，因而证明这个存在命题的否定。",
+          "correspondence": "Target 第 42–43 行联合绑定维数、密度矩阵、状态条件与候选向量。第 44 行约束 ν 为式 (12) 的最小优序上界。第 45–46 行用同一维数的两个逐项全称等式表达共同达到底元。所有特征值相等的条件与列举顺序无关。",
+          "definitions": "第 2 页式 (8) 给出优序的前缀和方向。第 3 页给出均匀底元、固定非相干基和式 (9)–(12) 的相干向量定义。第 4 页 §2.3 定义降序谱及性质 (M1)。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4",
+          "hypotheses": "d 是至少为二的整数。在该维数给定的非相干正交归一基下，ρ 是半正定且迹一的复矩阵。相干向量来自所有有限纯态系综的降序模平方平均，概率权重可为零。",
+          "reviewer": "site-review-pv72jZq0Q9WfcIMeWPBEMEg-rkg5ZloTVJuGtGR0MhE",
+          "scope": "审查覆盖第 4 页 §3.1 的直接提问及同页书面否证。紧随其后的固定维数序列问题在 §3.2 Lemma 2 处理，第 7 页 Conjecture 5 式 (20) 是较强的首分量乘积界。固定 Trureturing 定理提供后一界，实施件用它导出本题的否定。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=7 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+          "source_statement": "刊载版第 4 页 §3.1 在式 (13)–(14) 和共同顶元例子之后问 “A natural question arises: is there a quantum state ρ such that ν(ρ) = 0_d = λ(ρ) ?” 紧邻的 Lemma 1 明确在每个 d ≥ 2 的维数给出否定答案。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4"
+        },
+        "dependencies": "Target 用 Mathlib 的复矩阵、半正定性、厄米特征值、有限和及 Tuple.sort。原文否证用 (C1) 与 (M1)。候选桥接用 Trureturing 的 result、IsCoherenceVector 的上界分量、有限非空谱集的上确界和实数不等式。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L28-L48 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+        "domains": "d 遍历所有至少为二的自然数。ρ 作用在复内积空间，矩阵和向量的坐标由 Fin d 索引。系综长度为有限自然数 m，权重在实数中，纯态坐标在复数中。优序比较的分量、前缀和及厄米特征值均为实数。",
+        "evidence": {
+          "audit_sha256": "5292b305d32c23efd35ad8d8de850839db4867fa1b0ebb790161db8afea5cbc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a9cad436fc94769c50bfac840d7b23da1d9f6996bcecaa5425557393103eda9"
+        },
+        "nonvacuity": "每个允许维数都有密度矩阵。均匀叠加纯态达到相干底元，最大混态 I_d/d 达到谱底元。坐标基纯态同时达到两个顶元。共同底元的失败发生在非空状态域内。",
+        "preparer": "site-publication-11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+        "reviewer": "site-review-pv72jZq0Q9WfcIMeWPBEMEg-rkg5ZloTVJuGtGR0MhE",
+        "source_sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4",
+        "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9"
+      },
+      "source": {
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal and PDF page 4, Section 3.1, the question immediately before Lemma 1. Lemma 1 gives the negative answer in every dimension at least two.",
+        "path": "README.md",
+        "prior_credit": "The four authors ask and answer the question in the same journal version. Lemma 1 combines properties C1 and M1. The first forces a maximally coherent pure state and the second forces the maximally mixed state. Trureturing later proves a product bound that also excludes simultaneous attainment.",
+        "revision": "11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+        "sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4"
+      },
+      "state": "ready",
+      "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9"
     }
   }
 }
