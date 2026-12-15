@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist an integer $d\\ge 2$ and a quantum state $\\rho$ on a complex Hilbert space of dimension $d$",
+      "id": "existential-dimension",
+      "lean_fragment": "∃ (d : ℕ) (_ : 2 ≤ d) (ρ : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an incoherent orthonormal basis in each dimension.",
+      "id": "fixed-basis",
+      "lean_fragment": "(ρ : Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is positive semidefinite and has trace one.",
+      "id": "density-state",
+      "lean_fragment": "(hρ : ρ.PosSemidef ∧ ρ.trace = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each finite decomposition $\\rho=\\sum_j p_j\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert$, the weights $p_j$ are nonnegative and sum to one, and the vectors $\\psi_j$ have norm one.",
+      "id": "finite-pure-state-decompositions",
+      "lean_fragment": "(∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sort each vector of squared coordinate moduli in decreasing order before taking its weighted average with the other sorted vectors.",
+      "id": "sort-before-averaging",
+      "lean_fragment": "u = fun i => ∑ j, p j *\n      AlvarezLosadaPortesiBosyk.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A decreasing probability vector $v$ majorizes $u$ if every initial partial sum of $v$ is at least the corresponding sum of $u$.",
+      "id": "majorization-order",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coherence vector $\\nu(\\rho)$ is the least upper bound, under majorization, of the set of all these averages among decreasing probability vectors.",
+      "id": "coherence-least-upper-bound",
+      "lean_fragment": "AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ v →\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn v) (List.ofFn ν)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\nu(\\rho)=\\mathbf{0}_d",
+      "id": "coherence-at-bottom",
+      "lean_fragment": "(∀ i, ν i = 1 / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathbf{0}_d=\\lambda(\\rho)",
+      "id": "spectrum-at-bottom",
+      "lean_fragment": "(∀ i, hρ.1.isHermitian.eigenvalues i = 1 / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).",
+      "id": "simultaneous-attainment",
+      "lean_fragment": "AlvarezLosadaPortesiBosyk.IsCoherenceVector ρ ν ∧\n      (∀ i, ν i = 1 / (d : ℝ)) ∧\n      (∀ i, hρ.1.isHermitian.eigenvalues i = 1 / (d : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the authors’ existence question for a single density matrix in dimension at least two. The accompanying Lean disproof candidate uses the later product bound. Two uniform vectors would give a product of largest entries equal to the square of the reciprocal dimension, which is strictly below the bound.",
+      "credit": "Yanet Alvarez, Marcelo Losada, Mariela Portesi and Gustavo M Bosyk asked the question and gave the negative answer in Lemma 1 of the same paper. Trureturing later proved a product bound that gives another route to this answer.",
+      "motivation": "The authors use majorization to compare quantum coherence and mixedness through their full probability vectors. Each vector can attain the uniform minimum, so they ask whether a single state can attain both.",
+      "statement": "Do there exist an integer $d\\ge 2$ and a quantum state $\\rho$ on a complex Hilbert space of dimension $d$ for which the coherence vector and the spectrum both equal the bottom element of the majorization lattice?\n$$\n\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).\n$$",
+      "title": "Can the coherence vector and spectrum simultaneously attain the majorization minimum?"
+    },
+    "zh": {
+      "contribution": "Lean 命题把原问表述为同一个至少二维的密度矩阵是否存在。随附的 Lean 否证候选使用后续乘积界。若两个向量都均匀，最大分量的乘积就是维数倒数的平方，严格小于该下界。",
+      "credit": "Yanet Alvarez、Marcelo Losada、Mariela Portesi 和 Gustavo M Bosyk 提出问题，并在同篇论文的引理一中给出否定答案。Trureturing 后来证明的首分量乘积界给出了另一条否证路径。",
+      "motivation": "作者用优序比较量子相干性和混合性，保留两个概率向量的全部分量。两种向量各自都能达到均匀底元，因此作者追问同一量子态能否同时达到二者。",
+      "statement": "是否存在整数 $d\\ge 2$ 及一个 $d$ 维复希尔伯特空间上的量子态 $\\rho$，使其相干向量和谱同时等于优序格的底元？\n$$\n\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).\n$$",
+      "title": "相干向量和谱能否同时达到优序格底元"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-022503-2678-SimultaneousMajorizationMinimaForCoherenceAndSpectrum",
+  "review_scope": {
+    "boundary_cases": "d = 2 已排除共同底元。若允许 d = 1，则唯一状态 [1] 的两个向量皆为 (1)，所以维数条件决定命题真假。空系综无法满足权重和为一，零权重的归一化向量可以加入系综而不改变平均。",
+    "correspondence": {
+      "conclusion": "冻结命题询问是否存在一对 (d, ρ)，使 ν(ρ) 和 λ(ρ) 对同一个 ρ 逐项等于 1/d。Lemma 1 对每个 d ≥ 2 排除这样的 ρ，因而证明这个存在命题的否定。",
+      "correspondence": "Target 第 42–43 行联合绑定维数、密度矩阵、状态条件与候选向量。第 44 行约束 ν 为式 (12) 的最小优序上界。第 45–46 行用同一维数的两个逐项全称等式表达共同达到底元。所有特征值相等的条件与列举顺序无关。",
+      "definitions": "第 2 页式 (8) 给出优序的前缀和方向。第 3 页给出均匀底元、固定非相干基和式 (9)–(12) 的相干向量定义。第 4 页 §2.3 定义降序谱及性质 (M1)。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=2 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=3 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4",
+      "hypotheses": "d 是至少为二的整数。在该维数给定的非相干正交归一基下，ρ 是半正定且迹一的复矩阵。相干向量来自所有有限纯态系综的降序模平方平均，概率权重可为零。",
+      "reviewer": "site-review-pv72jZq0Q9WfcIMeWPBEMEg-rkg5ZloTVJuGtGR0MhE",
+      "scope": "审查覆盖第 4 页 §3.1 的直接提问及同页书面否证。紧随其后的固定维数序列问题在 §3.2 Lemma 2 处理，第 7 页 Conjecture 5 式 (20) 是较强的首分量乘积界。固定 Trureturing 定理提供后一界，实施件用它导出本题的否定。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=5 https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=7 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+      "source_statement": "刊载版第 4 页 §3.1 在式 (13)–(14) 和共同顶元例子之后问 “A natural question arises: is there a quantum state ρ such that ν(ρ) = 0_d = λ(ρ) ?” 紧邻的 Lemma 1 明确在每个 d ≥ 2 的维数给出否定答案。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4"
+    },
+    "dependencies": "Target 用 Mathlib 的复矩阵、半正定性、厄米特征值、有限和及 Tuple.sort。原文否证用 (C1) 与 (M1)。候选桥接用 Trureturing 的 result、IsCoherenceVector 的上界分量、有限非空谱集的上确界和实数不等式。https://ctp.itp.ac.cn/EN/PDF/10.1088/1572-9494/acc92f#page=4 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L28-L48 https://github.com/the-omega-institute/trureturing/blob/4e9d72cabef7f13c156d08795a3889fe9439ccd3/D5/S3/Quantum/Information/CoherenceVectorSpectrumProductBound.lean#L232-L241",
+    "domains": "d 遍历所有至少为二的自然数。ρ 作用在复内积空间，矩阵和向量的坐标由 Fin d 索引。系综长度为有限自然数 m，权重在实数中，纯态坐标在复数中。优序比较的分量、前缀和及厄米特征值均为实数。",
+    "nonvacuity": "每个允许维数都有密度矩阵。均匀叠加纯态达到相干底元，最大混态 I_d/d 达到谱底元。坐标基纯态同时达到两个顶元。共同底元的失败发生在非空状态域内。",
+    "preparer": "site-publication-11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+    "reviewer": "site-review-pv72jZq0Q9WfcIMeWPBEMEg-rkg5ZloTVJuGtGR0MhE",
+    "source_sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4",
+    "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yanet Alvarez",
+      "Marcelo Losada",
+      "Mariela Portesi",
+      "Gustavo M Bosyk"
+    ],
+    "locator": "Journal and PDF page 4, Section 3.1, the question immediately before Lemma 1. Lemma 1 gives the negative answer in every dimension at least two.",
+    "path": "README.md",
+    "prior_credit": "The four authors ask and answer the question in the same journal version. Lemma 1 combines properties C1 and M1. The first forces a maximally coherent pure state and the second forces the maximally mixed state. Trureturing later proves a product bound that also excludes simultaneous attainment.",
+    "revision": "11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+    "sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4"
+  },
+  "source_digest": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4",
+  "sources": {
+    "README.md": {
+      "sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\nnoncomputable def AlvarezLosadaPortesiBosyk.decreasingRearrangement {d : ℕ}\n    (x : Fin d → ℝ) : Fin d → ℝ :=\n  x ∘ Tuple.sort (α := ℝᵒᵈ) x\n\ndef AlvarezLosadaPortesiBosyk.IsDecomposition {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (m : ℕ)\n    (p : Fin m → ℝ) (ψ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\ndef AlvarezLosadaPortesiBosyk.coherenceSet {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) : Set (Fin d → ℝ) :=\n  {u | ∃ m p ψ, AlvarezLosadaPortesiBosyk.IsDecomposition ρ m p ψ ∧\n    u = fun i => ∑ j, p j *\n      AlvarezLosadaPortesiBosyk.decreasingRearrangement (fun k => Complex.normSq (ψ j k)) i}\n\ndef AlvarezLosadaPortesiBosyk.Majorizes (x y : List ℝ) : Prop :=\n  (∀ k : ℕ, 1 ≤ k → k ≤ x.length → (y.take k).sum ≤ (x.take k).sum) ∧ x.sum = y.sum\n\ndef AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  Antitone ν ∧ (∀ i, 0 ≤ ν i) ∧ (∑ i, ν i) = 1 ∧\n    ∀ u ∈ AlvarezLosadaPortesiBosyk.coherenceSet ρ,\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn ν)\n        (List.ofFn (AlvarezLosadaPortesiBosyk.decreasingRearrangement u))\n\n/-- The coherence vector is the least majorization upper bound from Eq. (12). -/\ndef AlvarezLosadaPortesiBosyk.IsCoherenceVector {d : ℕ}\n    (ρ : Matrix (Fin d) (Fin d) ℂ) (ν : Fin d → ℝ) : Prop :=\n  AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ ν ∧\n    ∀ v : Fin d → ℝ, AlvarezLosadaPortesiBosyk.IsMajorizationUpperBound ρ v →\n      AlvarezLosadaPortesiBosyk.Majorizes (List.ofFn v) (List.ofFn ν)\n\n/-- The existence question immediately before Lemma 1 in Section 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (d : ℕ) (_ : 2 ≤ d) (ρ : Matrix (Fin d) (Fin d) ℂ)\n      (hρ : ρ.PosSemidef ∧ ρ.trace = 1) (ν : Fin d → ℝ),\n    AlvarezLosadaPortesiBosyk.IsCoherenceVector ρ ν ∧\n      (∀ i, ν i = 1 / (d : ℝ)) ∧\n      (∀ i, hρ.1.isHermitian.eigenvalues i = 1 / (d : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9"
+  },
+  "target_id": "proposition"
+}
