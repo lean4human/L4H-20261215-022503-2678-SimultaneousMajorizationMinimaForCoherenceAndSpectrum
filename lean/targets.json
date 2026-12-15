@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-022503-2678-SimultaneousMajorizationMinimaForCoherenceAndSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "eca1a3d2a6eb98480492fbfd7477bf02cf1f5eb6ba0a2242d4be4d21ce1ef6d9",
+      "source": {
+        "revision": "11aa0af8ccf7153b5ba112ce19313fb4527b4db3",
+        "path": "README.md",
+        "sha256": "363baa7508814b0753dd33c4e5038d64e78dc1d928e698fc951b2b2d7a83c7b4",
+        "authors": [
+          "Yanet Alvarez",
+          "Marcelo Losada",
+          "Mariela Portesi",
+          "Gustavo M Bosyk"
+        ],
+        "locator": "Journal and PDF page 4, Section 3.1, the question immediately before Lemma 1. Lemma 1 gives the negative answer in every dimension at least two.",
+        "prior_credit": "The four authors ask and answer the question in the same journal version. Lemma 1 combines properties C1 and M1. The first forces a maximally coherent pure state and the second forces the maximally mixed state. Trureturing later proves a product bound that also excludes simultaneous attainment."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist an integer $d\\ge 2$ and a quantum state $\\rho$ on a complex Hilbert space of dimension $d$ for which the coherence vector and the spectrum both equal the bottom element of the majorization lattice?\n$$\n\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).\n$$",
+          "title": "Can the coherence vector and spectrum simultaneously attain the majorization minimum?",
+          "value": "Formalizing the question identifies the exact incompatibility between the two majorization minima for finite-dimensional quantum states."
+        },
+        "zh": {
+          "statement": "是否存在整数 $d\\ge 2$ 及一个 $d$ 维复希尔伯特空间上的量子态 $\\rho$，使其相干向量和谱同时等于优序格的底元？\n$$\n\\nu(\\rho)=\\mathbf{0}_d=\\lambda(\\rho),\\qquad \\mathbf{0}_d=(1/d,\\ldots,1/d).\n$$",
+          "title": "相干向量和谱能否同时达到优序格底元",
+          "value": "形式化这一问题明确了有限维量子态的相干向量和谱为何不能同时取得各自的优序格底元。"
+        }
+      }
+    }
+  }
 }
